@@ -1,25 +1,74 @@
-<h2 class="text-center mt-3">Cadastro</h2>
+<div class="container">
 
-<div class="container d-flex justify-content-center">
-  <div class="card p-4 cadastro-card">
+  <h1>Cadastro de Clientes</h1>
 
-    <h5 class="text-success text-center">{{mensagem}}</h5>
+  <div class="formulario">
 
-    <input type="number" class="form-control mb-2" placeholder="Código" [(ngModel)]="obj.codigo">
+    <input
+      type="number"
+      placeholder="ID"
+      [(ngModel)]="cliente.id"
+    >
 
-    <input type="text" class="form-control mb-2" placeholder="Nome" [(ngModel)]="obj.nome">
+    <input
+      type="text"
+      placeholder="Nome"
+      [(ngModel)]="cliente.nome"
+    >
 
-    <input type="email" class="form-control mb-2" placeholder="Email" [(ngModel)]="obj.email">
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="cliente.email"
+    >
 
-    <input type="password" class="form-control mb-2" placeholder="Senha" [(ngModel)]="obj.senha">
+    <button (click)="salvar()">
 
-    <input type="text" class="form-control mb-2" placeholder="Telefone" [(ngModel)]="obj.telefone">
+      {{ editando ? 'Atualizar' : 'Cadastrar' }}
 
-    <textarea class="form-control mb-3" placeholder="Endereço" [(ngModel)]="obj.logradouro" rows="3"></textarea>
-
-    <button (click)="gravar()" class="btn btn-primary w-100">
-      Gravar
     </button>
 
   </div>
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Ações</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let c of clientes">
+
+        <td>{{ c.id }}</td>
+        <td>{{ c.nome }}</td>
+        <td>{{ c.email }}</td>
+
+        <td>
+
+          <button (click)="editar(c)">
+            Editar
+          </button>
+
+          <button (click)="excluir(c.id)">
+            Excluir
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
 </div>
