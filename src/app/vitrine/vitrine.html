@@ -9,7 +9,7 @@
 
         <h5>{{obj.nome}}</h5>
 
-        <img src="img{{obj.codigo}}.jpg" class="img-fluid mb-2">
+        <img src="img{{obj.codigo}}.jpg" class="img-fluid mb-2" (click)="verDetalhe(obj);">
 
         <div *ngIf="obj.promo>=obj.valor" class="preco">
           R$ {{obj.valor}}

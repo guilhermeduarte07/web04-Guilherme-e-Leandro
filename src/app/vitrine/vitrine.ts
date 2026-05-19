@@ -102,4 +102,15 @@ export class Vitrine {
       quantidade: 55
     }
   ];
+
+  verDetalhes(obj:Produto){
+    //JSON - javascript object notation
+    localStorage.setItem("Produto", JSON.stringify(obj));
+    location.href="detalhe";
+  }
+
+
+  adicionarCesta(obj:Produto){
+    
+  }
 }
